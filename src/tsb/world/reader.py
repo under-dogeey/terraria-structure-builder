@@ -1,3 +1,4 @@
+import math
 import struct
 
 
@@ -17,3 +18,20 @@ def read_header(data: bytes):
     pointers = struct.unpack_from(f"<{section_count}i", data, 26)
 
     return (version, pointers)
+
+
+def read_switches(data: bytes, offset):
+
+    (count,) = struct.unpack_from("<h", data, offset)
+
+    rows = math.ceil(count / 8)
+    switches = []
+
+    for item in range(count):
+        row = item // 8
+        switch = item % 8
+        box = data[offset + 2 + row]
+
+        switches.append(bool((box >> switch) & 1))
+
+    return (switches, offset + 2 + rows)
