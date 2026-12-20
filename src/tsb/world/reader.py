@@ -35,3 +35,15 @@ def read_switches(data: bytes, offset):
         switches.append(bool((box >> switch) & 1))
 
     return (switches, offset + 2 + rows)
+
+
+def read_string(data: bytes, offset):
+
+    length = data[offset]
+
+    letter_bytes = data[offset + 1 : offset + 1 + length]
+
+    text = letter_bytes.decode("utf-8")
+    end = offset + 1 + length
+
+    return (text, end)
