@@ -47,3 +47,16 @@ def read_string(data: bytes, offset):
     end = offset + 1 + length
 
     return (text, end)
+
+
+def read_world_info(data: bytes, offset):
+
+    format_string = "<44xii98xiidd"
+
+    (height, width, spawn_x, spawn_y, ground, rock) = struct.unpack_from(
+        f"{format_string}", data, offset
+    )
+
+    end = offset + struct.calcsize(f"{format_string}")
+
+    return ((height, width, spawn_x, spawn_y, ground, rock), end)
