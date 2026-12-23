@@ -64,6 +64,8 @@ def read_world_info(data: bytes, offset):
 
 def read_tile(data: bytes, offset):
 
+    tile_info = {}
+
     position = offset
 
     flags_byte = data[position]
@@ -71,11 +73,20 @@ def read_tile(data: bytes, offset):
     position += 1
     tiles_covered = 1
 
-    if bool((flags_byte >> 6) & 1):
+    liquid = (flags_byte >> 3) & 3
+
+    if liquid:
+        amount_byte = data[position]
+
+        tile_info = {"liquid": liquid, "amount": amount_byte}
+
+        position += 1
+
+    if (flags_byte >> 6) & 1:
         count_byte = data[position]
 
         tiles_covered += count_byte
 
         position += 1
 
-    return ({}, tiles_covered, position)
+    return (tile_info, tiles_covered, position)
