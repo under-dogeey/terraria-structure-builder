@@ -60,3 +60,22 @@ def read_world_info(data: bytes, offset):
     end = offset + struct.calcsize(f"{format_string}")
 
     return ((height, width, spawn_x, spawn_y, ground, rock), end)
+
+
+def read_tile(data: bytes, offset):
+
+    position = offset
+
+    flags_byte = data[position]
+
+    position += 1
+    tiles_covered = 1
+
+    if bool((flags_byte >> 6) & 1):
+        count_byte = data[position]
+
+        tiles_covered += count_byte
+
+        position += 1
+
+    return ({}, tiles_covered, position)
