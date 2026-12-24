@@ -73,12 +73,20 @@ def read_tile(data: bytes, offset):
     position += 1
     tiles_covered = 1
 
+    if (flags_byte >> 1) & 1:
+        type_byte = data[position]
+
+        tile_info["type"] = type_byte
+
+        position += 1
+
     liquid = (flags_byte >> 3) & 3
 
     if liquid:
         amount_byte = data[position]
 
-        tile_info = {"liquid": liquid, "amount": amount_byte}
+        tile_info["liquid"] = liquid
+        tile_info["amount"] = amount_byte
 
         position += 1
 
