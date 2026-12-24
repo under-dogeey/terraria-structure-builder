@@ -74,11 +74,19 @@ def read_tile(data: bytes, offset):
     tiles_covered = 1
 
     if (flags_byte >> 1) & 1:
-        type_byte = data[position]
+        if (flags_byte >> 5) & 1:
+            (type_byte,) = struct.unpack_from("<H", data, position)
 
-        tile_info["type"] = type_byte
+            tile_info["type"] = type_byte
 
-        position += 1
+            position += 2
+
+        else:
+            type_byte = data[position]
+
+            tile_info["type"] = type_byte
+
+            position += 1
 
     liquid = (flags_byte >> 3) & 3
 

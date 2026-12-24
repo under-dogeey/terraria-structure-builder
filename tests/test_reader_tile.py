@@ -29,3 +29,11 @@ def test_read_tile_returns_correct_block_type_liquid_amount_tiles_covered_offset
     assert read_tile(*example_one) == ({"type": 53}, 56, 3)
     assert read_tile(*example_two) == ({"type": 51, "liquid": 1, "amount": 255}, 1, 4)
     assert read_tile(*example_three) == ({"type": 0}, 1, 2)
+
+
+def test_read_tile_returns_correct_block_type_with_two_bytes_tiles_covered_offset():
+    example_one = (b"\x22\x8d\x01", 0)
+    example_two = (b"\xff\x62\x70\x01\x04", 1)
+
+    assert read_tile(*example_one) == ({"type": 397}, 1, 3)
+    assert read_tile(*example_two) == ({"type": 368}, 5, 5)
