@@ -69,9 +69,22 @@ def read_tile(data: bytes, offset, switches):
     position = offset
 
     flags_byte = data[position]
+    flags_byte_two = flags_byte_three = 0
 
     position += 1
     tiles_covered = 1
+
+    if (flags_byte >> 0) & 1:
+        flags_byte_two = data[position]
+        position += 1
+
+    if (flags_byte_two >> 0) & 1:
+        flags_byte_three = data[position]
+        position += 1
+
+    if (flags_byte_three >> 0) & 1:
+
+        position += 1
 
     if (flags_byte >> 1) & 1:
         if (flags_byte >> 5) & 1:
