@@ -68,3 +68,11 @@ def test_read_tile_returns_correct_block_type_wall_offset():
         1,
         4,
     )
+
+
+def test_read_tile_returns_correct_count_and_offset():
+    example_one = (b"\x82\x01\x0a\x02", 0)
+    example_two = (b"\x07\x80\x0f\x01", 1)
+
+    assert read_tile(*example_one, switches) == ({"type": 1}, 523, 4)
+    assert read_tile(*example_two, switches) == ({}, 272, 4)

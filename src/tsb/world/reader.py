@@ -119,4 +119,11 @@ def read_tile(data: bytes, offset, switches):
 
         position += 1
 
+    elif (flags_byte >> 7) & 1:
+        (count_byte,) = struct.unpack_from("<H", data, position)
+
+        tiles_covered += count_byte
+
+        position += 2
+
     return (tile_info, tiles_covered, position)
