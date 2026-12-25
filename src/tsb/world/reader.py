@@ -62,7 +62,7 @@ def read_world_info(data: bytes, offset):
     return ((height, width, spawn_x, spawn_y, ground, rock), end)
 
 
-def read_tile(data: bytes, offset):
+def read_tile(data: bytes, offset, switches):
 
     tile_info = {}
 
@@ -87,6 +87,14 @@ def read_tile(data: bytes, offset):
             tile_info["type"] = type_byte
 
             position += 1
+
+        if switches[type_byte]:
+            (u_byte, v_byte) = struct.unpack_from("<hh", data, position)
+
+            tile_info["u"] = u_byte
+            tile_info["v"] = v_byte
+
+            position += 4
 
     liquid = (flags_byte >> 3) & 3
 
