@@ -56,3 +56,15 @@ def test_read_tile_returns_correct_block_type_uv_liquid_amount_tiles_covered_off
         1,
         8,
     )
+
+
+def test_read_tile_returns_correct_block_type_wall_offset():
+    example_one = (b"\x46\x01\xd3\x15", 0)
+    example_two = (b"\x07\x14\xd3\xff", 1)
+
+    assert read_tile(*example_one, switches) == ({"type": 1, "wall": 211}, 22, 4)
+    assert read_tile(*example_two, switches) == (
+        {"wall": 211, "liquid": 2, "amount": 255},
+        1,
+        4,
+    )

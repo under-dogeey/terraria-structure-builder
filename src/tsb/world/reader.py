@@ -96,6 +96,12 @@ def read_tile(data: bytes, offset, switches):
 
             position += 4
 
+    if (flags_byte >> 2) & 1:
+        wall_byte = data[position]
+        tile_info["wall"] = wall_byte
+
+        position += 1
+
     liquid = (flags_byte >> 3) & 3
 
     if liquid:
