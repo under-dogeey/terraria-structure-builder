@@ -83,7 +83,6 @@ def read_tile(data: bytes, offset, switches):
         position += 1
 
     if (flags_byte_three >> 0) & 1:
-
         position += 1
 
     if (flags_byte >> 1) & 1:
@@ -119,6 +118,9 @@ def read_tile(data: bytes, offset, switches):
 
     if liquid:
         amount_byte = data[position]
+
+        if (flags_byte_three >> 7) & 1:
+            liquid = 4
 
         tile_info["liquid"] = liquid
         tile_info["amount"] = amount_byte

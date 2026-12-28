@@ -86,3 +86,11 @@ def test_read_tile_chains_correct_flag_bytes():
     assert read_tile(*example_one, switches) == ({"type": 53}, 1, 3)
     assert read_tile(*example_two, switches) == ({"type": 1}, 3, 5)
     assert read_tile(*example_three, switches) == ({"type": 53}, 1, 6)
+
+
+def test_read_tile_returns_correct_info_count_and_offset_during_shimmer():
+    example_one = (b"\x09\x01\x80\x7f", 0)
+    example_two = (b"\x49\x01\x80\xff\x02", 0)
+
+    assert read_tile(*example_one, switches) == ({"liquid": 4, "amount": 127}, 1, 4)
+    assert read_tile(*example_two, switches) == ({"liquid": 4, "amount": 255}, 3, 5)
