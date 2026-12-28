@@ -20,21 +20,21 @@ def read_header(data: bytes):
     return (version, pointers)
 
 
-def read_switches(data: bytes, offset):
+def read_bits(data: bytes, offset):
 
     (count,) = struct.unpack_from("<h", data, offset)
 
     rows = math.ceil(count / 8)
-    switches = []
+    bits = []
 
     for item in range(count):
         row = item // 8
-        switch = item % 8
-        box = data[offset + 2 + row]
+        bit = item % 8
+        byte = data[offset + 2 + row]
 
-        switches.append(bool((box >> switch) & 1))
+        bits.append(bool((byte >> bit) & 1))
 
-    return (switches, offset + 2 + rows)
+    return (bits, offset + 2 + rows)
 
 
 def read_string(data: bytes, offset):
@@ -62,7 +62,7 @@ def read_world_info(data: bytes, offset):
     return ((height, width, spawn_x, spawn_y, ground, rock), end)
 
 
-def read_tile(data: bytes, offset, switches):
+def read_tile(data: bytes, offset, bits):
 
     tile_info = {}
 
@@ -100,7 +100,7 @@ def read_tile(data: bytes, offset, switches):
 
             position += 1
 
-        if switches[type_byte]:
+        if bits[type_byte]:
             (u_byte, v_byte) = struct.unpack_from("<hh", data, position)
 
             tile_info["u"] = u_byte
