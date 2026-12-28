@@ -108,11 +108,23 @@ def read_tile(data: bytes, offset, switches):
 
             position += 4
 
+        if (flags_byte_three >> 3) & 1:
+            paint_byte = data[position]
+            tile_info["paint"] = paint_byte
+
+            position += 1
+
     if (flags_byte >> 2) & 1:
         wall_byte = data[position]
         tile_info["wall"] = wall_byte
 
         position += 1
+
+        if (flags_byte_three >> 4) & 1:
+            wall_paint_byte = data[position]
+            tile_info["wall_paint"] = wall_paint_byte
+
+            position += 1
 
     liquid = (flags_byte >> 3) & 3
 
@@ -124,6 +136,12 @@ def read_tile(data: bytes, offset, switches):
 
         tile_info["liquid"] = liquid
         tile_info["amount"] = amount_byte
+
+        position += 1
+
+    if (flags_byte_three >> 6) & 1:
+        wall_byte_two = data[position] * 256
+        tile_info["wall"] += wall_byte_two
 
         position += 1
 

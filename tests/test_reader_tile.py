@@ -94,3 +94,23 @@ def test_read_tile_returns_correct_info_count_and_offset_during_shimmer():
 
     assert read_tile(*example_one, switches) == ({"liquid": 4, "amount": 127}, 1, 4)
     assert read_tile(*example_two, switches) == ({"liquid": 4, "amount": 255}, 3, 5)
+
+
+def test_read_tile_returns_correct_wall_paint_count_and_offset():
+    example_one = (b"\x45\x01\x10\x5c\x1a\x03", 0)
+    example_two = (b"\x03\x01\x08\x1c\x00\x00\x6c\x00\x0d", 0)
+    example_three = (b"\x4d\x01\x40\x2c\xff\x01\x05", 0)
+    example_four = (b"\x03\x01\x08\x01\x0d", 0)
+
+    assert read_tile(*example_one, switches) == ({"wall": 92, "wall_paint": 26}, 4, 6)
+    assert read_tile(*example_two, switches) == (
+        {"type": 28, "u": 0, "v": 108, "paint": 13},
+        1,
+        9,
+    )
+    assert read_tile(*example_three, switches) == (
+        {"wall": 300, "liquid": 1, "amount": 255},
+        6,
+        7,
+    )
+    assert read_tile(*example_four, switches) == ({"type": 1, "paint": 13}, 1, 5)
