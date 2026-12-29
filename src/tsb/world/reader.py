@@ -1,6 +1,8 @@
 import math
 import struct
 
+import numpy as np
+
 
 def read_version(data: bytes) -> int:
 
@@ -160,3 +162,27 @@ def read_tile(data: bytes, offset, bits):
         position += 2
 
     return (tile_info, tiles_covered, position)
+
+
+def read_tiles(data, offset, bits, width, height):
+
+    grid = np.full((height, width), -1)
+
+    position = offset
+
+    for x in range(width):
+        y = 0
+        while y < height:
+            record = read_tile(data, position, bits)
+
+            tile_info = record[0]
+            tiles_covered = record[1]
+            new_position = record[2]
+
+            if "type" in tile_info:
+                grid[y : y + tiles_covered, x] = tile_info["type"]
+
+            y += tiles_covered
+            position = new_position
+
+    return (grid, position)

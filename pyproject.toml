@@ -7,7 +7,9 @@ authors = [
     { name = "under-dogeey" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.6.0",
+]
 
 [project.scripts]
 tsb = "tsb:main"
