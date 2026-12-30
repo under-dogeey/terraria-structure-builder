@@ -40,3 +40,22 @@ def test_read_tiles_returns_correct_walls_and_position():
     assert np.array_equal(grids["type"], example_one_grid_type)
     assert np.array_equal(grids["wall"], example_one_grid_wall)
     assert example_one_position == 7
+
+
+def test_read_tiles_returns_correct_liquid_and_amount_grids():
+
+    grids = {}
+
+    grids["liquid"] = np.array([[1, 2], [1, 0], [0, 0]])
+    grids["amount"] = np.array([[255, 100], [255, 0], [0, 0]])
+
+    example_one = (b"\x48\xff\x01\x02\x01\x10\x64\x40\x01", 0, bits, 2, 3)
+
+    example_one_grid_liquid = read_tiles(*example_one)[0]["liquid"]
+    example_one_grid_amount = read_tiles(*example_one)[0]["amount"]
+    example_one_position = read_tiles(*example_one)[1]
+
+    assert np.array_equal(grids["liquid"], example_one_grid_liquid)
+    assert np.array_equal(grids["amount"], example_one_grid_amount)
+
+    assert example_one_position == 9

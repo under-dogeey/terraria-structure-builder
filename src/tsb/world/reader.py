@@ -168,6 +168,8 @@ def read_tiles(data, offset, bits, width, height):
 
     type_grid = np.full((height, width), -1)
     wall_grid = np.full((height, width), 0)
+    liquid_grid = np.full((height, width), 0)
+    amount_grid = np.full((height, width), 0)
 
     position = offset
 
@@ -186,9 +188,18 @@ def read_tiles(data, offset, bits, width, height):
             if "wall" in tile_info:
                 wall_grid[y : y + tiles_covered, x] = tile_info["wall"]
 
+            if "liquid" in tile_info and "amount" in tile_info:
+                liquid_grid[y : y + tiles_covered, x] = tile_info["liquid"]
+                amount_grid[y : y + tiles_covered, x] = tile_info["amount"]
+
             y += tiles_covered
             position = new_position
 
-    grids = {"type": type_grid, "wall": wall_grid}
+    grids = {
+        "type": type_grid,
+        "wall": wall_grid,
+        "liquid": liquid_grid,
+        "amount": amount_grid,
+    }
 
     return (grids, position)
