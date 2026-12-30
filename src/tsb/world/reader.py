@@ -166,7 +166,8 @@ def read_tile(data: bytes, offset, bits):
 
 def read_tiles(data, offset, bits, width, height):
 
-    grid = np.full((height, width), -1)
+    type_grid = np.full((height, width), -1)
+    wall_grid = np.full((height, width), 0)
 
     position = offset
 
@@ -180,9 +181,14 @@ def read_tiles(data, offset, bits, width, height):
             new_position = record[2]
 
             if "type" in tile_info:
-                grid[y : y + tiles_covered, x] = tile_info["type"]
+                type_grid[y : y + tiles_covered, x] = tile_info["type"]
+
+            if "wall" in tile_info:
+                wall_grid[y : y + tiles_covered, x] = tile_info["wall"]
 
             y += tiles_covered
             position = new_position
 
-    return (grid, position)
+    grids = {"type": type_grid, "wall": wall_grid}
+
+    return (grids, position)
