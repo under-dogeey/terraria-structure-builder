@@ -164,7 +164,7 @@ def read_tile(data: bytes, offset, bits):
     return (tile_info, tiles_covered, position)
 
 
-def read_tiles(data, offset, bits, width, height):
+def read_tiles(data: bytes, offset, bits, width, height):
 
     type_grid = np.full((height, width), -1)
     wall_grid = np.full((height, width), 0)
@@ -203,3 +203,18 @@ def read_tiles(data, offset, bits, width, height):
     }
 
     return (grids, position)
+
+
+def read_footer(data: bytes, offset):
+
+    position = offset
+    flags = data[position]
+
+    position += 1
+
+    name, position = read_string(data, position)
+    (world_id,) = struct.unpack_from("<i", data, position)
+
+    position += 4
+
+    return ((flags, name, world_id), position)
