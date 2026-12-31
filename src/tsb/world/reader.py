@@ -53,15 +53,15 @@ def read_string(data: bytes, offset):
 
 def read_world_info(data: bytes, offset):
 
-    format_string = "<44xii98xiidd"
+    format_string = "<24xi16xii98xiidd"
 
-    (height, width, spawn_x, spawn_y, ground, rock) = struct.unpack_from(
+    (world_id, height, width, spawn_x, spawn_y, ground, rock) = struct.unpack_from(
         f"{format_string}", data, offset
     )
 
     end = offset + struct.calcsize(f"{format_string}")
 
-    return ((height, width, spawn_x, spawn_y, ground, rock), end)
+    return ((world_id, height, width, spawn_x, spawn_y, ground, rock), end)
 
 
 def read_tile(data: bytes, offset, bits):
