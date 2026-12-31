@@ -3,7 +3,9 @@ from tsb.world.reader import read_world_info
 
 def test_read_world_info_returns_correct_info_and_offset():
     example_one = (
-        bytes(24) + b"\x2c\x01\x00\x00" + bytes(16)
+        bytes(24)
+        + b"\x2c\x01\x00\x00"
+        + bytes(16)
         + b"\xb0\x04\x00\x00"
         + b"\x78\x05\x00\x00"
         + bytes(98)
@@ -16,7 +18,9 @@ def test_read_world_info_returns_correct_info_and_offset():
 
     example_two = (
         (b"\xff" * 56)
-        + bytes(24) + b"\xb0\x04\x00\x00" + bytes(16)
+        + bytes(24)
+        + b"\xb0\x04\x00\x00"
+        + bytes(16)
         + b"\x20\x03\x00\x00"
         + b"\x84\x03\x00\x00"
         + bytes(98)

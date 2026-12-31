@@ -218,3 +218,17 @@ def read_footer(data: bytes, offset):
     position += 4
 
     return ((flags, name, world_id), position)
+
+
+def check_footer(name, world_id, footer):
+
+    if not footer[0]:
+        raise ValueError("invalid flags byte")
+
+    if name != footer[1]:
+        raise ValueError(f"header name {name} and footer name {footer[1]} don't match")
+
+    if world_id != footer[2]:
+        raise ValueError(
+            f"header world_id {world_id} and footer world_id {footer[2]} don't match"
+        )
