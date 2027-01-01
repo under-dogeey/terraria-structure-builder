@@ -13,9 +13,15 @@ def read_version(data: bytes) -> int:
 
 def read_header(data: bytes):
 
-    (version, _magic, _file_type, _revision, _whole_flags, section_count) = (
+    (version, magic, file_type, _revision, _whole_flags, section_count) = (
         struct.unpack_from("<I7sBIQh", data, 0)
     )
+
+    if magic != b"relogic":
+        raise ValueError(f"magic name {magic} is not relogic")
+
+    if file_type != 2:
+        raise ValueError(f"file type {file_type} is not type 2")
 
     pointers = struct.unpack_from(f"<{section_count}i", data, 26)
 
