@@ -238,3 +238,9 @@ def check_footer(name, world_id, footer):
         raise ValueError(
             f"header world_id {world_id} and footer world_id {footer[2]} don't match"
         )
+
+
+def check_end(part, end, expected):
+
+    if end != expected:
+        raise ValueError(f"{part} ended at {end}, expected {expected}")
