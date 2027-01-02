@@ -3,6 +3,8 @@ import struct
 
 import numpy as np
 
+from tsb.world.model import World
+
 
 def read_version(data: bytes) -> int:
 
@@ -244,3 +246,40 @@ def check_end(part, end, expected):
 
     if end != expected:
         raise ValueError(f"{part} ended at {end}, expected {expected}")
+
+
+def read_world(data):
+
+    version, pointers = read_header(data)
+
+    bits, end_offset = read_bits(data, 70)
+    check_end("bits", end_offset, pointers[0])
+
+    name, end_offset_two = read_string(data, end_offset)
+
+    seed, end_offset_three = read_string(data, end_offset_two)
+
+    (world_id, height, width, spawn_x, spawn_y, ground, rock), _ = read_world_info(
+        data, end_offset_three
+    )
+    grids, end_offset_four = read_tiles(data, pointers[1], bits, width, height)
+    check_end("tiles", end_offset_four, pointers[2])
+
+    footer, end_offset_six = read_footer(data, pointers[10])
+    check_end("footer", end_offset_six, len(data))
+
+    check_footer(name, world_id, footer)
+
+    return World(
+        version,
+        name,
+        seed,
+        world_id,
+        height,
+        width,
+        spawn_x,
+        spawn_y,
+        ground,
+        rock,
+        grids,
+    )
